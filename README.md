@@ -1,13 +1,35 @@
-# <img src="docs/logo.png" width="80" alt=""> fastvideo SRT Bridge for macOS
+# <img src="docs/logo.png" width="80" alt=""> fastvideo SRT Bridge for macOS · 0.62 Beta
 
-**The Mac download is temporarily unavailable while we update the licensing terms.** The [Windows version](https://github.com/peteraellig/srt-bridge) remains available separately.
+**[Download for Mac (DMG, 40.3 MB)](https://github.com/peteraellig/srt-bridge-macos/releases/download/v0.6.2-beta/SRT-Bridge-0.6.2-macOS.dmg)** · [Release notes and SHA-256](https://github.com/peteraellig/srt-bridge-macos/releases/tag/v0.6.2-beta) · [Windows version](https://github.com/peteraellig/srt-bridge)
 
-SRT Bridge routes live video between SRT senders and receivers without re-encoding. The Mac app supports Apple silicon and Intel Macs running macOS 13 or later.
+Requires **macOS 13 Ventura or later** on Apple silicon or Intel. The app is notarized by Apple. Finder and the disk image show the version as **0.6.2**.
 
-We tested four HD sources and one 4K source together, including the Output module with SDI, OMT and NDI.
+SRT Bridge connects live video sources to receivers. Both ends call the bridge, so only the Mac running the bridge needs to be reachable from the internet. Use **Matrix** to switch which input each receiver gets. SRT streams pass through without re-encoding.
 
 ![An encoder and a decoder both call the bridge on UDP port 21101.](docs/how-srt-bridge-works.png)
 
-## Previous release
+## What we tested
 
-The previously distributed 0.62 Beta (0.6.2) included the [0BSD license](LICENSE). This notice does not change the terms of that release. Third-party components retain their own licenses, including [Haivision libsrt](https://github.com/Haivision/srt/archive/refs/tags/v1.5.7.zip) and [Fraunhofer FDK AAC](https://github.com/mstorsjo/fdk-aac/archive/refs/tags/v2.0.3.zip).
+We tested **four HD sources and one 4K source** together, including the Output module with **SDI, OMT and NDI**. Capacity depends on your Mac, the video formats and the available bandwidth.
+
+The Mac version follows the Windows workflow, including WHIP input and remote control. The Windows-specific NVIDIA NVENC and Intel Quick Sync encoder options are unavailable on macOS.
+
+## Connect your first stream
+
+1. Open the DMG, drag **SRT Bridge** into **Applications**, then launch it from there. Allow local network access when prompted.
+2. Start on your local network. In **Setup**, check the SRT port (default **21101/UDP**). Allow incoming connections to the app.
+3. Set the sender to **Caller** and use the Mac’s local IP address, the SRT port and the sender stream ID. Check that the channel shows **LIVE**.
+4. Open **Links** on the channel, copy the forward receiver URL to your decoder and set it to **Caller**. Use **Matrix** to route the input to the receiver.
+5. For connections over the internet, use the bridge’s public address. If the Mac is behind a router, forward the configured SRT UDP port to the Mac.
+
+For local output, choose **OMT** or **NDI** to publish on the network, or **SDI** for a physical video output. NDI needs the NDI runtime. SDI needs compatible Blackmagic Design hardware and Desktop Video drivers.
+
+See **Help** in the app for stream IDs and remote access. Visit the [fastvideo SRT website](https://fastvideo.ch/srt.html) for the sender and receiver workflow.
+
+## Distribution and licenses
+
+This repository distributes the macOS app through GitHub Releases. It contains documentation and no application source code. GitHub’s automatic source archives contain only the repository files. Use the DMG to install the app.
+
+Copyright © 2026 Peter Aellig. The app includes the [0BSD license](LICENSE). Third-party components retain their own licenses. In Finder, choose **Show Package Contents** on SRT Bridge and open `Contents/Resources/licenses` for the notices.
+
+Third-party source downloads include [Haivision libsrt 1.5.7 (MPL 2.0)](https://github.com/Haivision/srt/archive/refs/tags/v1.5.7.zip) and [Fraunhofer FDK AAC 2.0.3 (complete upstream source)](https://github.com/mstorsjo/fdk-aac/archive/refs/tags/v2.0.3.zip).
