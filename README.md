@@ -8,9 +8,9 @@ Requires **macOS 13 Ventura or later**  (Apple silicon only). The app is notariz
 
 ![SRT Bridge for macOS showing four live SRT inputs and their video, audio and network statistics](docs/bridge.png)
 
-Both the sender and the receiver initiate an outgoing SRT connection to the bridge as caller. Only the bridge needs a UDP port reachable from the internet. The bridge acts for both side as listener.
+Both the sender and the receiver initiate an outgoing SRT connection to the bridge as caller. Only the bridge needs a UDP port reachable from the internet. The bridge acts for both side as listener. SRT streams pass through without re-encoding.  
 
-Use **Matrix** to switch which input each receiver gets. SRT streams pass through without re-encoding.
+For a more detailed description, refer to the Windows version.
 
 ![An encoder and a decoder both call the bridge on UDP port 21101.](docs/how-srt-bridge-works.png)
 
