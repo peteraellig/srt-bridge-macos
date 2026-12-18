@@ -2,7 +2,7 @@
 
 **[Download for Mac (DMG, 40.3 MB)](https://github.com/peteraellig/srt-bridge-macos/releases/download/v0.6.2-beta/SRT-Bridge-0.6.2-macOS.dmg)** · [Release notes and SHA-256](https://github.com/peteraellig/srt-bridge-macos/releases/tag/v0.6.2-beta) · [Windows version](https://github.com/peteraellig/srt-bridge)
 
-Requires **macOS 13 Ventura or later** on Apple silicon or Intel. The app is notarized by Apple. Finder and the disk image show the version as **0.6.2**.
+Requires **macOS 13 Ventura or later**  (Apple silicon only). The app is notarized by Apple. Finder and the disk image show the version as **0.6.2**.
 
 SRT Bridge connects live video sources to receivers. Both ends call the bridge, so only the Mac running the bridge needs to be reachable from the internet. Use **Matrix** to switch which input each receiver gets. SRT streams pass through without re-encoding.
 
@@ -10,9 +10,8 @@ SRT Bridge connects live video sources to receivers. Both ends call the bridge, 
 
 ## What we tested
 
-We tested **four HD sources and one 4K source** together, including the Output module with **SDI, OMT and NDI**. Capacity depends on your Mac, the video formats and the available bandwidth.
-
-The Mac version follows the Windows workflow, including WHIP input and remote control. The Windows-specific NVIDIA NVENC and Intel Quick Sync encoder options are unavailable on macOS.
+We tested **four HD sources, one 4K source**, including the Output module with **SDI, OMT and NDI**. Capacity depends on your Mac, the video formats and the available bandwidth.  
+If you use the Bridge solely as a Bridge, without the output module enabled, it should be able to handle up to 8 UHD sources, depending on your internet connection and your Mac.  
 
 ## Connect your first stream
 
@@ -22,7 +21,7 @@ The Mac version follows the Windows workflow, including WHIP input and remote co
 4. Open **Links** on the channel, copy the forward receiver URL to your decoder and set it to **Caller**. Use **Matrix** to route the input to the receiver.
 5. For connections over the internet, use the bridge’s public address. If the Mac is behind a router, forward the configured SRT UDP port to the Mac.
 
-For local output, choose **OMT** or **NDI** to publish on the network, or **SDI** for a physical video output. NDI needs the NDI runtime. SDI needs compatible Blackmagic Design hardware and Desktop Video drivers.
+For local output, choose **OMT** or **NDI** to publish on the network, or **SDI** for a physical video output. NDI needs the NDI runtime. SDI needs compatible Blackmagic Design hardware and Desktop Video drivers. You still need to grant driver permissions for the BM Desktop drivers separately in the OS. As soon as you see the SDI card in BM's Desktop Video app, the bridge will recognize it as well.  
 
 See **Help** in the app for stream IDs and remote access. Visit the [fastvideo SRT website](https://fastvideo.ch/srt.html) for the sender and receiver workflow.
 
