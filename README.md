@@ -1,10 +1,14 @@
 # <img src="docs/logo.png" width="80" alt=""> fastvideo SRT Bridge for macOS · 0.62 Beta
 
+**Send live video over the internet without changing the internet setup at either end.** With fastvideo SRT Bridge, neither the sender nor the receiver needs a fixed IP address or port forwarding. Both can use their existing internet connection, even a mobile hotspot with enough bandwidth.
+
 **[Download for Mac (DMG, 40.3 MB)](https://github.com/peteraellig/srt-bridge-macos/releases/download/v0.6.2-beta/SRT-Bridge-0.6.2-macOS.dmg)** · [Release notes and SHA-256](https://github.com/peteraellig/srt-bridge-macos/releases/tag/v0.6.2-beta) · [Windows version](https://github.com/peteraellig/srt-bridge)
 
 Requires **macOS 13 Ventura or later**  (Apple silicon only). The app is notarized by Apple. Finder and the disk image show the version as **0.6.2**.
 
-SRT Bridge connects live video sources to receivers. Both ends call the bridge, so only the Mac running the bridge needs to be reachable from the internet. Use **Matrix** to switch which input each receiver gets. SRT streams pass through without re-encoding.
+Both the sender and the receiver initiate an outgoing SRT connection to the bridge. Only the bridge needs a UDP port reachable from the internet.
+
+Use **Matrix** to switch which input each receiver gets. SRT streams pass through without re-encoding.
 
 ![An encoder and a decoder both call the bridge on UDP port 21101.](docs/how-srt-bridge-works.png)
 
