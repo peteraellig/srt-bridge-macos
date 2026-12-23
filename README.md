@@ -29,6 +29,6 @@ This repository provides macOS application downloads and documentation without a
 
 Copyright © 2026 Peter Aellig. See the repository's [0BSD license](LICENSE) and the notices included with each app. Third-party components retain their own licenses. SRT Bridge includes notices in `Contents/Resources/licenses`, accessible through Finder's **Show Package Contents**.
 
-AAC audio processing in all three applications uses Apple's AudioToolbox. The current macOS packages contain no Fraunhofer FDK AAC codec.
+AAC audio processing in all three applications uses Apple's AudioToolbox. 
 
 Third-party source downloads include [Haivision libsrt 1.5.7 (MPL 2.0)](https://github.com/Haivision/srt/archive/refs/tags/v1.5.7.zip).
