@@ -1,6 +1,15 @@
 # <img src="docs/logo.png" width="64" alt=""> SRT Bridge - Sender - Receiver for macOS
 
-## Send, route and receive live video over SRT with the fastvideo macOS applications. Visit the [fastvideo SRT website](https://fastvideo.ch/srt.html) for an overview of the workflow.
+Visit the [fastvideo SRT website](https://fastvideo.ch/srt.html) for an overview of the package.
+
+The fastvideo SRT package includes three applications. The bridge routes streams between the two endpoints. Each application has its own download.
+
+- [fastvideo SRT Sender](https://github.com/peteraellig/fastvideo-srt-sender) sends up to four SDI feeds from the venue and receives one return feed.
+- [fastvideo SRT bridge](https://github.com/peteraellig/srt-bridge/releases/latest) connects senders and receivers and lets you route inputs to outputs in the matrix.
+- [fastvideo SRT Receiver](https://github.com/peteraellig/fastvideo-srt-receiver) decodes up to four incoming streams and can send one return feed to the venue.
+
+
+## Send, route and receive live video over SRT with the fastvideo macOS applications.  
 
 | Application | Version | Purpose | Mac download | Windows documentation |
 | --- | --- | --- | --- | --- |
