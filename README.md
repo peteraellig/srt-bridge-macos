@@ -1,6 +1,6 @@
 # <img src="docs/srt-bridge-icon.png" width="48" height="48" alt=""> <img src="docs/srt-sender-icon.png" width="48" height="48" alt=""> <img src="docs/srt-receiver-icon.png" width="48" height="48" alt=""> SRT Bridge - Sender - Receiver for macOS
 
-Visit the [fastvideo SRT website](https://fastvideo.ch/srt.html) for an overview of the package.
+Visit the [fastvideo SRT website](https://fastvideo.ch/srt.html) for an overview of the package.  
 
 The fastvideo SRT package includes three applications. The bridge routes streams between the two endpoints. Each application has its own download.
 
