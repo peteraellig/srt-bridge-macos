@@ -1,6 +1,6 @@
 # <img src="docs/logo.png" width="64" alt=""> SRT Bridge - Sender - Receiver for macOS
 
-Send, route and receive live video over SRT with the fastvideo macOS applications. Visit the [fastvideo SRT website](https://fastvideo.ch/srt.html) for an overview of the workflow.
+## Send, route and receive live video over SRT with the fastvideo macOS applications. Visit the [fastvideo SRT website](https://fastvideo.ch/srt.html) for an overview of the workflow.
 
 | Application | Version | Purpose | Mac download | Windows documentation |
 | --- | --- | --- | --- | --- |
