@@ -3,6 +3,7 @@
 Visit the [fastvideo SRT website](https://fastvideo.ch/srt.html) for an overview of the package.  
 
 The fastvideo SRT package includes three applications. The bridge routes streams between the two endpoints. Each application has its own download.
+works up to UHD (1 channel tested) 16 Audio support.  
 
 - [fastvideo SRT Sender](https://github.com/peteraellig/fastvideo-srt-sender) sends up to four SDI feeds from the venue and receives one return feed.
 - [fastvideo SRT bridge](https://github.com/peteraellig/srt-bridge/releases/latest) connects senders and receivers and lets you route inputs to outputs in the matrix.
