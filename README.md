@@ -1,4 +1,4 @@
-# <img src="docs/logo.png" width="64" alt=""> fastvideo SRT for macOS
+# <img src="docs/logo.png" width="64" alt=""> SRT Bridge - Sender - Receiver for macOS
 
 Send, route and receive live video over SRT with the fastvideo macOS applications. Visit the [fastvideo SRT website](https://fastvideo.ch/srt.html) for an overview of the workflow.
 
@@ -21,3 +21,9 @@ This repository provides macOS application downloads and documentation without a
 Copyright © 2026 Peter Aellig. See the repository's [0BSD license](LICENSE) and the notices included with each app. Third-party components retain their own licenses. SRT Bridge includes notices in `Contents/Resources/licenses`, accessible through Finder's **Show Package Contents**.
 
 Third-party source downloads include [Haivision libsrt 1.5.7 (MPL 2.0)](https://github.com/Haivision/srt/archive/refs/tags/v1.5.7.zip) and [Fraunhofer FDK AAC 2.0.3](https://github.com/mstorsjo/fdk-aac/archive/refs/tags/v2.0.3.zip).
+
+<p align="center">
+  <img src="docs/srt-bridge-icon.png" width="96" height="96" alt="SRT Bridge"> &nbsp;
+  <img src="docs/srt-sender-icon.png" width="96" height="96" alt="SRT Sender"> &nbsp;
+  <img src="docs/srt-receiver-icon.png" width="96" height="96" alt="SRT Receiver">
+</p>
