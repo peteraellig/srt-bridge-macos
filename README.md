@@ -13,11 +13,11 @@ The fastvideo SRT package includes three applications. The bridge routes streams
 
 | Application | Version | Purpose | Mac download | Windows documentation |
 | --- | --- | --- | --- | --- |
-| SRT Sender | 0.2.14 | Encode and send video over SRT. | [DMG](https://github.com/peteraellig/srt-bridge-macos/releases/download/v0.7.01-macos/fastvideo-SRT-sender-0.2.14-macOS.dmg) | [Sender README](https://github.com/peteraellig/fastvideo-srt-sender/blob/main/README.md) |
-| SRT Bridge | 0.7.01 | Connect senders and receivers and route streams in the matrix. | [DMG](https://github.com/peteraellig/srt-bridge-macos/releases/download/v0.7.01-macos/SRT-Bridge-0.7.01-macOS.dmg) | [Bridge README](https://github.com/peteraellig/srt-bridge/blob/main/README.md) |
-| SRT Receiver | 0.2.14 | Receive and decode incoming SRT streams. | [DMG](https://github.com/peteraellig/srt-bridge-macos/releases/download/v0.7.01-macos/fastvideo-SRT-receiver-0.2.14-macOS.dmg) | [Receiver README](https://github.com/peteraellig/fastvideo-srt-receiver/blob/main/README.md) |
+| SRT Sender | 0.2.14.1 | Encode and send video over SRT. | [DMG](https://github.com/peteraellig/srt-bridge-macos/releases/download/v0.7.01.1-macos/fastvideo-SRT-sender-0.2.14.1-macOS.dmg) | [Sender README](https://github.com/peteraellig/fastvideo-srt-sender/blob/main/README.md) |
+| SRT Bridge | 0.7.01.1 | Connect senders and receivers and route streams in the matrix. | [DMG](https://github.com/peteraellig/srt-bridge-macos/releases/download/v0.7.01.1-macos/SRT-Bridge-0.7.01.1-macOS.dmg) | [Bridge README](https://github.com/peteraellig/srt-bridge/blob/main/README.md) |
+| SRT Receiver | 0.2.14.1 | Receive and decode incoming SRT streams. | [DMG](https://github.com/peteraellig/srt-bridge-macos/releases/download/v0.7.01.1-macos/fastvideo-SRT-receiver-0.2.14.1-macOS.dmg) | [Receiver README](https://github.com/peteraellig/fastvideo-srt-receiver/blob/main/README.md) |
 
-[Release details and SHA-256 checksums](https://github.com/peteraellig/srt-bridge-macos/releases/tag/v0.7.01-macos)
+[Release details and SHA-256 checksums](https://github.com/peteraellig/srt-bridge-macos/releases/tag/v0.7.01.1-macos)
 
 Open the required DMG, drag the app into **Applications** and launch it from there. The linked Windows READMEs explain the SRT workflow and configuration. Installation steps and available features can differ on macOS. See **Help** in each app for its controls.
 
@@ -29,4 +29,6 @@ This repository provides macOS application downloads and documentation without a
 
 Copyright © 2026 Peter Aellig. See the repository's [0BSD license](LICENSE) and the notices included with each app. Third-party components retain their own licenses. SRT Bridge includes notices in `Contents/Resources/licenses`, accessible through Finder's **Show Package Contents**.
 
-Third-party source downloads include [Haivision libsrt 1.5.7 (MPL 2.0)](https://github.com/Haivision/srt/archive/refs/tags/v1.5.7.zip) and [Fraunhofer FDK AAC 2.0.3](https://github.com/mstorsjo/fdk-aac/archive/refs/tags/v2.0.3.zip).
+AAC audio processing in all three applications uses Apple's AudioToolbox. The current macOS packages contain no Fraunhofer FDK AAC codec.
+
+Third-party source downloads include [Haivision libsrt 1.5.7 (MPL 2.0)](https://github.com/Haivision/srt/archive/refs/tags/v1.5.7.zip).
