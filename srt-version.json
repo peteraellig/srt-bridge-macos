@@ -1,0 +1,53 @@
+{
+    "format": 1,
+    "programs": {
+        "bridge": {
+            "windows": {
+                "version": "1.0.16",
+                "url": "https://github.com/peteraellig/srt-bridge/releases/download/v1.0.16/SRT-Bridge-Setup-1.0.16.exe",
+                "sha256": "8fc57684c93fa9c8ce105377d200617e723b9ee7218ccb114f5fd4dc0ec38644",
+                "size": 16210425,
+                "notes": "https://github.com/peteraellig/srt-bridge/releases/tag/v1.0.16"
+            },
+            "macos": {
+                "version": "1.0.16",
+                "url": "https://github.com/peteraellig/srt-bridge-macos/releases/download/v1.0.16-macos/SRT-Bridge-1.0.16-macOS.dmg",
+                "sha256": "e015885b47c2fbf56ae60f429220db14521dada2770daea838233efd7fa7cfd2",
+                "size": 38567482,
+                "notes": "https://github.com/peteraellig/srt-bridge-macos/releases/tag/v1.0.16-macos"
+            }
+        },
+        "receiver": {
+            "windows": {
+                "version": "1.0.16",
+                "url": "https://github.com/peteraellig/fastvideo-srt-receiver/releases/download/v1.0.16/fastvideo-SRT-receiver-Setup-1.0.16.exe",
+                "sha256": "1fb3f0e2ce0afa79d5b10e24f14eb3aab68c5eabc02cb965180d83c9bb61e579",
+                "size": 47591522,
+                "notes": "https://github.com/peteraellig/fastvideo-srt-receiver/releases/tag/v1.0.16"
+            },
+            "macos": {
+                "version": "1.0.16",
+                "url": "https://github.com/peteraellig/srt-bridge-macos/releases/download/v1.0.16-macos/fastvideo-SRT-receiver-1.0.16-macOS.dmg",
+                "sha256": "f10cb00738cfb95b40bde36d460446b8fbf67355fedd928314ae09df9cc5b3f2",
+                "size": 17593765,
+                "notes": "https://github.com/peteraellig/srt-bridge-macos/releases/tag/v1.0.16-macos"
+            }
+        },
+        "sender": {
+            "windows": {
+                "version": "1.0.16",
+                "url": "https://github.com/peteraellig/fastvideo-srt-sender/releases/download/v1.0.16/fastvideo-SRT-sender-Setup-1.0.16.exe",
+                "sha256": "5ce42f34abc3595dae8c63b88ac69cd2d27fa17740fbeb812c2ed4c10a69c9db",
+                "size": 164108521,
+                "notes": "https://github.com/peteraellig/fastvideo-srt-sender/releases/tag/v1.0.16"
+            },
+            "macos": {
+                "version": "1.0.16",
+                "url": "https://github.com/peteraellig/srt-bridge-macos/releases/download/v1.0.16-macos/fastvideo-SRT-sender-1.0.16-macOS.dmg",
+                "sha256": "5336638af66bdaa0dd3b3ebf1b03c6110dfe9ad87c196ee2a19b858e3a8f22d0",
+                "size": 19554011,
+                "notes": "https://github.com/peteraellig/srt-bridge-macos/releases/tag/v1.0.16-macos"
+            }
+        }
+    }
+}
