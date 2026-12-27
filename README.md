@@ -1,4 +1,4 @@
-# <img src="docs/srt-bridge-icon.png" width="48" height="48" alt=""> <img src="docs/srt-sender-icon.png" width="48" height="48" alt=""> <img src="docs/srt-receiver-icon.png" width="48" height="48" alt=""> SRT Bridge - Sender - Receiver for macOS
+# <img src="docs/srt-bridge-icon.png" width="48" height="48" alt=""> <img src="docs/srt-sender-icon.png" width="48" height="48" alt=""> <img src="docs/srt-receiver-icon.png" width="48" height="48" alt=""> SRT Bridge - Sender - Receiver for macOS 1.0.16
 
 Visit the [fastvideo SRT website](https://fastvideo.ch/srt.html) for an overview of the package.  
 
@@ -14,15 +14,21 @@ Works up to UHD (1 channel tested) 16ch-Audio-support.
 
 | Application | Version | Purpose | Mac download | Windows documentation |
 | --- | --- | --- | --- | --- |
-| SRT Sender | 0.2.14.1 | Encode and send video over SRT. | [DMG](https://github.com/peteraellig/srt-bridge-macos/releases/download/v0.7.01.1-macos/fastvideo-SRT-sender-0.2.14.1-macOS.dmg) | [Sender README](https://github.com/peteraellig/fastvideo-srt-sender/blob/main/README.md) |
-| SRT Bridge | 0.7.01.1 | Connect senders and receivers and route streams in the matrix. | [DMG](https://github.com/peteraellig/srt-bridge-macos/releases/download/v0.7.01.1-macos/SRT-Bridge-0.7.01.1-macOS.dmg) | [Bridge README](https://github.com/peteraellig/srt-bridge/blob/main/README.md) |
-| SRT Receiver | 0.2.14.1 | Receive and decode incoming SRT streams. | [DMG](https://github.com/peteraellig/srt-bridge-macos/releases/download/v0.7.01.1-macos/fastvideo-SRT-receiver-0.2.14.1-macOS.dmg) | [Receiver README](https://github.com/peteraellig/fastvideo-srt-receiver/blob/main/README.md) |
+| SRT Sender | 1.0.16 | Encode and send video over SRT. | [DMG](https://github.com/peteraellig/srt-bridge-macos/releases/download/v1.0.16-macos/fastvideo-SRT-sender-1.0.16-macOS.dmg) | [Sender README](https://github.com/peteraellig/fastvideo-srt-sender/blob/main/README.md) |
+| SRT Bridge | 1.0.16 | Connect senders and receivers and route streams in the matrix. | [DMG](https://github.com/peteraellig/srt-bridge-macos/releases/download/v1.0.16-macos/SRT-Bridge-1.0.16-macOS.dmg) | [Bridge README](https://github.com/peteraellig/srt-bridge/blob/main/README.md) |
+| SRT Receiver | 1.0.16 | Receive and decode incoming SRT streams. | [DMG](https://github.com/peteraellig/srt-bridge-macos/releases/download/v1.0.16-macos/fastvideo-SRT-receiver-1.0.16-macOS.dmg) | [Receiver README](https://github.com/peteraellig/fastvideo-srt-receiver/blob/main/README.md) |
 
-[Release details and SHA-256 checksums](https://github.com/peteraellig/srt-bridge-macos/releases/tag/v0.7.01.1-macos)
+[Release details and SHA-256 checksums](https://github.com/peteraellig/srt-bridge-macos/releases/tag/v1.0.16-macos)
 
 Open the required DMG, drag the app into **Applications** and launch it from there. The linked Windows READMEs explain the SRT workflow and configuration. Installation steps and available features can differ on macOS. See **Help** in each app for its controls.
 
 Both endpoints connect to the bridge as SRT callers. For internet connections, the bridge needs a publicly reachable UDP port. Its default SRT port is **21101/UDP**. Start with a test on your local network.
+
+## Changes in 1.0.16
+
+- All three apps now check for updates at startup and daily. You choose when to install.
+- Sender and Receiver improve audio sync and stability during long sessions.
+- Bridge Output now requests a keyframe when joining a running stream and uses less processing power when idle.
 
 ## Distribution and licenses
 
