@@ -2,8 +2,7 @@
 
 Visit the [fastvideo SRT website](https://fastvideo.ch/srt.html) for an overview of the package.  
 
-The fastvideo SRT package includes three applications. The bridge routes streams between the two endpoints. Each application has its own download.  
-Works up to UHD (1 channel tested) 16ch-Audio-support.  
+This repository contains the macOS source code and downloads for SRT Sender, Bridge and Receiver. The package supports 16 audio channels and has been tested with one UHD channel. See [Build from source](#build-from-source) for setup instructions.
 
 - [fastvideo SRT Sender](https://github.com/peteraellig/fastvideo-srt-sender) sends up to four SDI feeds from the venue and receives one return feed.
 - [fastvideo SRT bridge](https://github.com/peteraellig/srt-bridge/releases/latest) connects senders and receivers and lets you route inputs to outputs in the matrix.
@@ -14,9 +13,9 @@ Works up to UHD (1 channel tested) 16ch-Audio-support.
 
 | Application | Version | Purpose | Mac download | Windows documentation |
 | --- | --- | --- | --- | --- |
-| SRT Sender | 1.0.16 | Encode and send video over SRT. | [DMG](https://github.com/peteraellig/srt-bridge-macos/releases/download/v1.0.16-macos/fastvideo-SRT-sender-1.0.16-macOS.dmg) | [Sender README](https://github.com/peteraellig/fastvideo-srt-sender/blob/main/README.md) |
-| SRT Bridge | 1.0.16 | Connect senders and receivers and route streams in the matrix. | [DMG](https://github.com/peteraellig/srt-bridge-macos/releases/download/v1.0.16-macos/SRT-Bridge-1.0.16-macOS.dmg) | [Bridge README](https://github.com/peteraellig/srt-bridge/blob/main/README.md) |
-| SRT Receiver | 1.0.17 | Receive and decode incoming SRT streams. | [DMG](https://github.com/peteraellig/srt-bridge-macos/releases/download/v1.0.17-macos/fastvideo-SRT-receiver-1.0.17-macOS.dmg) | [Receiver README](https://github.com/peteraellig/fastvideo-srt-receiver/blob/main/README.md) |
+| [SRT Sender](Sender/) | 1.0.16 | Encode and send video over SRT. | [DMG](https://github.com/peteraellig/srt-bridge-macos/releases/download/v1.0.16-macos/fastvideo-SRT-sender-1.0.16-macOS.dmg) | [Sender README](https://github.com/peteraellig/fastvideo-srt-sender/blob/main/README.md) |
+| [SRT Bridge](Bridge/) | 1.0.16 | Connect senders and receivers and route streams in the matrix. | [DMG](https://github.com/peteraellig/srt-bridge-macos/releases/download/v1.0.16-macos/SRT-Bridge-1.0.16-macOS.dmg) | [Bridge README](https://github.com/peteraellig/srt-bridge/blob/main/README.md) |
+| [SRT Receiver](Receiver/) | 1.0.17 | Receive and decode incoming SRT streams. | [DMG](https://github.com/peteraellig/srt-bridge-macos/releases/download/v1.0.17-macos/fastvideo-SRT-receiver-1.0.17-macOS.dmg) | [Receiver README](https://github.com/peteraellig/fastvideo-srt-receiver/blob/main/README.md) |
 
 [Receiver 1.0.17 release notes and SHA-256](https://github.com/peteraellig/srt-bridge-macos/releases/tag/v1.0.17-macos) · [Sender and Bridge 1.0.16 release notes and SHA-256](https://github.com/peteraellig/srt-bridge-macos/releases/tag/v1.0.16-macos)
 
@@ -48,9 +47,51 @@ Phone and ETH box tally work independently of SRT Bridge. To send tally to Sende
 - Sender and Receiver improve audio sync and stability during long sessions.
 - Bridge Output now requests a keyframe when joining a running stream and uses less processing power when idle.
 
-## Distribution and licenses
+## Build from source
 
-This repository provides macOS application downloads and documentation without application source code. GitHub's automatic source archives contain the repository files. Install the apps using the DMG downloads above.
+Use the **main** branch for the source code. The original release tags predate the source publication. To install the ready-made apps, use the DMG links above.
+
+- [Bridge](Bridge/) includes the [SRT router](Bridge/srt_bridge/), [output module](Bridge/srt_bridge_output/) and [WHIP input](Bridge/srt_bridge_whip/).
+- [Sender](Sender/) and [Receiver](Receiver/) each include the Go application, browser interface, native media engine and tests.
+
+### Requirements
+
+Use an Apple silicon Mac with macOS 13 or later, Xcode Command Line Tools, Go 1.27.2 or later, CMake, Python 3 and pkg-config. Clone the whole repository into a path without spaces. Sender and Receiver use the Opus source included with Bridge.
+
+For SDI, install the Blackmagic DeckLink SDK separately and set `DECKLINK_SDK` to its `Mac/include` directory. Without that SDK, Bridge and Receiver omit SDI. For Sender, set `NO_SDI=1` as shown below. Install NDI Tools for NDI support at runtime.
+
+### Build the apps
+
+Run these commands from the repository root. Build one app at a time because the dependency scripts share a cache. The scripts download and build libsrt with mbedTLS, and build an LGPL configuration of FFmpeg for Sender and Receiver.
+
+```sh
+export ARCHS=arm64
+export NO_SDI=1  # Omit this line when building Sender with DeckLink support.
+
+(
+  set -e
+  cd Bridge/srt_bridge
+  ./third_party/build-srt-macos.sh
+  ./build-app.sh
+)
+
+for app in Sender Receiver; do
+  (
+    set -e
+    cd "$app"
+    ./third_party/build-srt-macos.sh
+    ./third_party/build-ffmpeg-macos.sh
+    ./third_party/build-opus-macos.sh
+    ./build-app.sh
+  ) || break
+done
+```
+
+Each build writes a locally signed app to its own `dist/` folder. Add `--dmg` to the corresponding `./build-app.sh` command to create a disk image.
+
+**Receiver and tally:** A local Receiver build does not include the connection credentials for the hosted FastVideo Tally server. Use the official Receiver DMG for direct phone and ETH box tally. Tally via the SRT Bridge data channel is independent of the hosted server.
+
+## Distribution and licenses
 
 Copyright © 2026 Peter Aellig. See the repository's [0BSD license](LICENSE) and the notices included with each app. Third-party components retain their own licenses. SRT Bridge includes notices in `Contents/Resources/licenses`, accessible through Finder's **Show Package Contents**.
 

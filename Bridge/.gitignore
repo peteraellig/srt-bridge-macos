@@ -1,0 +1,16 @@
+*.exe
+*.log
+config.json
+output-config.json
+remote-cert.pem
+remote-key.pem
+dist/
+bin/
+build/
+installer/payload/
+*.obj
+/srt_bridge/srt-bridge
+
+.DS_Store
+*.log
+/srt_bridge/third_party/srt-macos/

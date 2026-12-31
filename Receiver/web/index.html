@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fastvideo SRT receiver</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="talk.css">
+<link rel="stylesheet" href="update.css">
+</head>
+<body>
+<header class="top">
+  <div class="topLeft">
+    <div class="probe" id="probeLine"></div>
+  </div>
+  <div class="titleBox"><img class="titleLogo" src="title.png" alt="fastvideo SRT receiver"></div>
+  <div class="topRight"><button type="button" class="updNote" id="updNote" tabindex="-1" title="Shows the new version and installs it"></button><div><div class="credit" id="credit">Peter Aellig</div><div id="clock">–</div></div></div>
+</header>
+<main>
+  <section class="system" id="system">
+    <div class="panel" id="pCpu"></div>
+    <div class="panel" id="pGpu"></div>
+    <div class="panel" id="pMem"></div>
+    <div class="panel net" id="pNet"></div>
+  </section>
+
+  <section class="grid" id="tiles"></section>
+
+  <div class="bottomRow">
+  <section class="tile recv" id="sendTile">
+    <div class="tileHead"><div class="title" title="An output: sends one picture, for example the program of the vision mixer, back to the location. FastVideo Sender shows it in its Receive tile."><h2>Return to Sender <span class="dim small"></span></h2><span class="sub"></span></div><span class="badge off"></span><button class="icon" title="Settings">⚙</button></div>
+    <div class="recvBody">
+      <div>
+        <div class="preview"><canvas class="picture" hidden></canvas><div class="ph"></div></div>
+        <div class="levels" title="Sound at the input: peak of each channel. Framed: sent by this tile."></div>
+      </div>
+      <div>
+        <div class="kpis"></div>
+        <svg class="spark" viewBox="0 0 120 24" preserveAspectRatio="none"></svg>
+        <div class="facts two"></div>
+      </div>
+    </div>
+    <div class="tileFoot"><span class="msg"></span><button class="primary">Start</button></div>
+  </section>
+
+  <section class="tile general" id="general">
+    <div class="tileHead"><div class="title"><h2>General setup</h2></div><button class="primary" id="helpOpen">Help</button></div>
+    <div class="gCols">
+      <div class="gCol">
+        <div class="gBox gProd">
+          <div class="gHead"><h3>Productions</h3><span class="gNote" id="prodMsg"></span></div>
+          <div class="prodRow">
+            <select id="prodList" size="7" aria-label="Productions" title="● = loaded"></select>
+            <div class="prodButtons">
+              <button class="primary" id="prodLoad" title="Load the marked production. All streams stop.">Load</button>
+              <button id="prodSave" title="Store the current setup in the loaded production (●)">Save</button>
+              <button type="button" id="prodNew" title="New production in this list, with the current setup">New</button>
+              <button id="prodDelete" title="Delete the marked production">Delete</button>
+            </div>
+          </div>
+          <div class="gLine"><button id="prodImport" title="Copy a production file from anywhere into the list">Import …</button><button id="prodSaveAs" title="Write the current setup to a file somewhere else, for example on a USB stick">Save as …</button></div>
+        </div>
+        <div class="gBox">
+          <div class="gHead"><h3>SRT</h3><span class="gNote calm" id="srtSub"></span><button type="button" class="icon" id="srtOpen" title="SRT setup: caller or listener, ports, defaults for all tiles, firewall, public address">⚙</button></div>
+          <div class="lamp" id="fwLamp3"><i></i><span id="fwText3">–</span></div>
+          <div class="facts srtFacts" id="srtFacts"></div>
+        </div>
+        <div class="gBox">
+          <div class="gHead"><h3>Encoder check</h3><span class="gNote"></span><button type="button" id="encShow" title="Every encoder of this PC with its measured values">Show table</button></div>
+          <div class="tbLine two" id="encLine"><i></i><span>Checking encoders…</span></div>
+        </div>
+      </div>
+      <div class="gCol">
+        <div class="gBox">
+          <div class="gHead"><h3>Data channel</h3><span class="gNote"></span><button type="button" id="dcShow" title="What comes and goes on the data channel at this moment">Show data</button><button type="button" class="icon" id="dcEdit" title="Data channel: link from SRT Bridge and connection">⚙</button></div>
+          <div class="tyLine" id="dcLine"><i></i><span>–</span></div>
+        </div>
+        <div class="gBox">
+          <div class="gHead"><h3>Tally</h3><span class="gNote" id="tySaved"></span><button type="button" class="icon" id="tyEdit" title="Tally: cameras on air, mixer, tally matrix, ETH boxes and phones">⚙</button></div>
+          <div class="tyWay"><label class="gActive" title="Over SRT Bridge to FastVideo Sender in the studio"><input type="checkbox" id="tyActive">Sender</label><div class="tyLine" id="tyLine"><i></i><span>–</span></div></div>
+          <div class="tyWay"><label class="gActive" title="Straight to the tally server, for ETH boxes with their tally displays and for phones"><input type="checkbox" id="tsActive">ETH box, phone</label><div class="tyLine" id="tsLine"><i></i><span>–</span></div></div>
+        </div>
+        <div class="gBox">
+          <div class="gHead"><h3>Camera control</h3><label class="gActive"><input type="checkbox" id="camActive">active</label><span class="gNote" id="camSaved"></span><button type="button" class="icon" id="camEdit" title="Camera control (PTZ): addresses for the cameras of the studio">⚙</button></div>
+          <div class="tyLine" id="camLine"><i></i><span>–</span></div>
+        </div>
+        <div class="gBox">
+          <div class="gHead"><h3>Talkback</h3><label class="gActive"><input type="checkbox" id="talkActive">active</label><span class="gNote" id="talkSaved"></span><button type="button" class="icon" id="talkOpen" title="Talkback: sound devices, volume, mute">⚙</button></div>
+          <div class="gState"><div class="tbLine" id="talkLine"><i></i><span>–</span></div><b class="gMuted" id="talkMuted"></b></div>
+          <div class="gState"><div class="tbLine second" id="talkSecond"><span></span></div><b class="gMuted" id="talkQuiet"></b></div>
+        </div>
+        <div class="gBox">
+          <div class="gHead"><h3>Remote control</h3><label class="gActive"><input type="checkbox" id="rcActive">active</label><span class="gNote" id="rcSaved"></span><button type="button" class="icon" id="rcEdit" title="Remote control: port and password for Stream Deck, Companion and others">⚙</button></div>
+          <div class="tyLine" id="rcLine"><i></i><span>–</span></div>
+        </div>
+        <div class="gBox">
+          <div class="gHead"><h3>Preview frames</h3><select id="previewRate" aria-label="Preview frames per second" title="Changes at once, the streams keep running"><option value="0">off</option><option value="1">1</option><option value="5">5</option><option value="12.5">12.5</option><option value="25">25</option></select><span class="dim">per second</span><span class="gNote" id="previewNote"></span></div>
+        </div>
+        <div class="gBox" title="The program looks for a new version after its start and once a day. The note at the top stays until the update is installed, also when the question is switched off.">
+          <div class="gHead"><h3>Updates</h3><label class="gActive"><input type="checkbox" id="updAskStart">ask at program start</label><span class="gNote calm" id="updInfo"></span></div>
+        </div>
+        <div class="gBox" title="For operation over many days: closes this window and opens it again in the same place, so its browser starts fresh. The program goes on, picture and sound are not interrupted. At the daily time it waits while somebody is working in this window.">
+          <div class="gHead"><h3>Window</h3><label class="gActive"><input type="checkbox" id="winDaily">reopen daily at</label><input type="time" id="winTime" aria-label="Time for reopening the window every day" required><span class="gNote" id="winMsg"></span><button type="button" id="winNow">Reopen now</button></div>
+        </div>
+      </div>
+    </div>
+    <p class="credits">SRT: libsrt by Haivision (MPL-2.0) &middot; OMT: Open Media Transport &middot; <a href="https://ndi.video/" target="_blank" rel="noopener">NDI&reg;</a> is a registered trademark of Vizrt NDI AB</p>
+  </section>
+  </div>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog" id="dlgForm">
+    <h2 id="dlgTitle">Settings</h2>
+    <div class="formGrid" id="sendFields">
+      <label>Name<input name="name" maxlength="40"></label>
+      <label>Input<select name="source" id="srcSelect"></select></label>
+      <label id="omtAddrRow" hidden>OMT address<input id="omtAddr" maxlength="200" placeholder="omt://host:6400 or HOST (name)"></label>
+      <label>Codec<select name="codec"><option value="h264">H.264</option><option value="hevc">H.265</option></select></label>
+      <label>Encoder<select name="backend"><option value="auto">Auto (NVIDIA, Intel, software)</option><option value="nvidia">NVIDIA NVENC</option><option value="intel">Intel Quick Sync</option><option value="software">Software</option></select></label>
+      <label>NVENC preset (NVIDIA only)<select name="preset"><option value="p1">p1 · fastest</option><option value="p2">p2</option><option value="p3">p3</option><option value="p4">p4 · standard</option><option value="p5">p5</option><option value="p6">p6</option><option value="p7">p7 · best picture, slowest</option></select></label>
+      <label>Resolution<select name="resolution"><option value="0">As input</option><option value="1080">1080</option><option value="720">720</option><option value="540">540</option><option value="360">360</option></select></label>
+      <label>Video bitrate (kbit/s)<input name="kbps" type="number" min="300" max="50000" step="100"></label>
+      <label class="check"><input name="cbr" type="checkbox">CBR: constant stream, also with a black picture</label>
+      <label>Key pictures<select name="keyframes"><option value="request">On request · fastvideo receiver (standard)</option><option value="key2">Key picture every 2 s · 1 s buffer</option><option value="key1">Key picture every second · 1 s buffer</option><option value="refresh">Intra refresh · lowest latency, small pictures</option></select></label>
+      <label>Audio<select name="sound" id="soundSelect"></select></label>
+      <label>Audio bitrate per stereo track<select name="akbps"><option value="128">128 kbit/s</option><option value="192">192 kbit/s</option><option value="256">256 kbit/s</option></select></label>
+    </div>
+    <div class="formGrid" id="recvFields" hidden>
+      <label>Name<input name="rname" maxlength="40"></label>
+      <label>Decoder<select name="decoder"><option value="auto">Auto (NVIDIA, D3D11, Intel, software)</option><option value="nvidia">NVIDIA NVDEC</option><option value="d3d11">Direct3D 11</option><option value="intel">Intel Quick Sync</option><option value="software">Software</option></select></label>
+      <label>Output<select name="output" id="outSelect"></select></label>
+      <label>OMT / NDI name<input name="omt_name" maxlength="60"></label>
+      <label class="check" id="bobRow"><input name="bob" type="checkbox">OMT: interlaced as 2 full pictures (bob, 1080i50 → 1080p50)</label>
+      <label>Audio to the output<select name="rsound" id="recvSoundSelect"></select></label>
+    </div>
+    <h3>SRT</h3>
+    <div class="formGrid">
+      <label id="hostRow">Listener address (call to)<input name="host" placeholder="address of the SRT listener"></label>
+      <div class="portRow">
+        <label id="portField"><span id="portLabel">Port</span><input name="port" type="number" min="1" max="65535"></label>
+        <button type="button" class="ghost" id="useDefault">Use default</button>
+      </div>
+      <label>Stream ID<input name="streamid"></label>
+      <label>Passphrase<input name="passphrase" type="password" placeholder="empty = none" autocomplete="off"></label>
+      <label id="latField">Latency (ms)<input name="latency" type="number" min="20" max="8000" step="10"></label>
+      <label id="keyLenRow" title="Only used with a passphrase. The caller sets it; the listener (SRT Bridge, sender) takes it over.">Key length (with passphrase)<select name="keylen"><option value="0" id="keyLenDef">As SRT setup</option><option value="16">AES-128</option><option value="24">AES-192</option><option value="32">AES-256</option></select></label>
+    </div>
+    <p class="hint" id="modeHint"></p>
+    <div class="dlgFoot">
+      <span class="err" id="dlgErr"></span>
+      <button type="button" id="dlgCancel" class="ghost">Cancel</button>
+      <button id="dlgSave" value="save" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="srtDlg">
+  <div class="helpHead"><h2>SRT setup <span class="dim small">· one mode for all five tiles</span></h2><button type="button" class="ghost" id="srtClose">Close</button></div>
+  <div class="srtBody setupGrid">
+    <div class="card">
+      <div class="cardHead"><h2>SRT<span id="setNote" class="titleNote"></span></h2></div>
+      <form id="setForm">
+        <label>Mode
+          <select id="setMode">
+            <option value="caller">Caller: this PC calls a listener (SRT Bridge …), nothing to open</option>
+            <option value="listener">Listener: the sender calls this PC directly</option>
+          </select>
+        </label>
+        <div id="callerPart">
+          <label>Listener address (SRT Bridge …)<input id="defHost" placeholder="IP or name of the listener" autocomplete="off" spellcheck="false"></label>
+          <div class="fields2">
+            <label>UDP port<input id="defPort" type="number" min="1" max="65535"></label>
+            <label>Latency, at least (ms)<input id="defLatency" type="number" min="20" max="8000" step="10"></label>
+          </div>
+          <div class="fields2">
+            <label>Passphrase<input id="defPass" type="password" autocomplete="off"></label>
+            <label>Key length (with passphrase)<select id="defKeyLen"><option value="16">AES-128 (standard)</option><option value="24">AES-192</option><option value="32">AES-256</option></select></label>
+          </div>
+        </div>
+        <div id="listenPart">
+          <label>Ports
+            <select id="setPorts">
+              <option value="mux">One port for all tiles: the stream ID says which tile</option>
+              <option value="separate">One port per tile: the port says which tile, no stream ID needed</option>
+            </select>
+          </label>
+          <div class="portLine">
+            <label><span id="lisPortLabel">UDP port (all tiles)</span><input id="lisPort" type="number" min="1" max="65531"></label>
+            <div class="fwBox">
+              <span class="fwHead">Windows Firewall for this port</span>
+              <div class="fwInline">
+                <span class="lamp" id="fwLamp2"><i></i><span id="fwText2">checking</span></span>
+                <button type="button" id="fwBtn2">Set firewall rule</button>
+              </div>
+            </div>
+          </div>
+          <div class="fields2">
+            <label>Latency, at least (ms)<input id="lisLatency" type="number" min="20" max="8000" step="10"></label>
+            <label>Listen on<select id="lisIP"></select></label>
+          </div>
+          <div class="fields2">
+            <label>Passphrase<input id="lisPass" type="password" autocomplete="off"></label>
+            <label>Key length<input value="set by the caller (AES-128/192/256)" disabled></label>
+          </div>
+        </div>
+        <p class="dim small" id="setHelp"></p>
+        <div class="portTable" id="portTable"></div>
+        <div class="row end"><button type="submit" class="primary">Save</button></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="cardHead"><h2>Internet access<span id="netNote" class="titleNote"></span></h2></div>
+      <div id="netCaller">
+        <p class="stepText">As caller nothing has to be opened: the tiles call out to the listener. No port forwarding, no firewall rule, no public address.</p>
+        <p class="dim small">Other firewall programs (for example GlassWire) must let <code>fastvideo-receiver.exe</code> out. Mode «Listener» in the card SRT, then Save, shows the steps for calls from the internet.</p>
+      </div>
+      <div id="netListener">
+        <h3>1 · Windows Firewall on this PC</h3>
+        <div class="stepRow">
+          <span class="lamp" id="fwLamp"><i></i><span id="fwText">checking</span></span>
+          <button type="button" id="fwBtn">Set firewall rule</button>
+        </div>
+        <p class="dim small" id="fwHelp"></p>
+
+        <h3>2 · Port forwarding in the router</h3>
+        <p class="stepText">Forward <b id="fwdPort">UDP –</b> to this PC: <b id="fwdHost">–</b>. Only UDP is needed. This is set in the router, not here.</p>
+        <p class="dim small" id="fwdHelp"></p>
+
+        <h3>3 · Public IP for the callers</h3>
+        <div class="stepRow">
+          <input id="pubIP" placeholder="empty = detected at every start" autocomplete="off" spellcheck="false" inputmode="decimal">
+          <button type="button" id="pubDetect">Detect</button>
+          <button type="button" class="primary" id="pubSave">Save</button>
+        </div>
+        <p class="dim small" id="ipHint"></p>
+
+        <h3>4 · IPv6 (optional, no port forwarding)</h3>
+        <div class="stepRow v6Row">
+          <span class="v6Addr" id="v6Addr">–</span>
+          <button type="button" id="v6Help">IPv6 help</button>
+        </div>
+        <p class="dim small" id="v6Hint"></p>
+        <p class="dim small">Example (not a real address): host <code>2001:db8:85a3::8a2e:370:7334</code>, port <code id="v6ExPort">9001</code>, written without brackets. Only in a link the address goes in brackets: <code id="v6ExUrl">srt://[2001:db8:85a3::8a2e:370:7334]:9001</code>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="dlgFoot"><button type="button" class="ghost" id="srtApply">Apply defaults to all tiles</button><span class="err"></span><button type="button" class="primary" id="srtDone">Close</button></div>
+</dialog>
+<dialog id="v6Dlg">
+  <div class="helpHead"><h2>IPv6 <span class="dim small">calls without port forwarding</span></h2><button type="button" class="ghost" id="v6Close">Close</button></div>
+  <div class="helpBody v6Body">
+    <h3>This PC</h3>
+    <div class="v6Mine" id="v6Mine">–</div>
+
+    <h3>What is different from IPv4</h3>
+    <p>With IPv4 the whole location shares one public address and the router passes a port to one PC: <b>port forwarding</b>. With IPv6 every device has its <b>own public address</b>; nothing is translated, so there is <b>no port forwarding</b>. The router still keeps calls from outside away. It needs a <b>rule that lets the UDP port in</b> for this PC; routers call it "IPv6 firewall", "port opening", "IPv6 sharing" or similar.</p>
+
+    <h3>Steps</h3>
+    <ol>
+      <li><b>IPv6 address</b>: this PC needs a public IPv6 address (above). "None" means the provider or the router does not hand out IPv6 here: switch IPv6 on in the router, or use IPv4 with port forwarding.</li>
+      <li><b>Windows Firewall</b>: the same rule as for IPv4 (SRT setup &rarr; Set firewall rule). It opens the UDP port for IPv4 and IPv6.</li>
+      <li><b>Router</b>: allow incoming UDP <span class="v6Ports">9001</span> to this PC (IPv6). Choose the device rather than typing the address: the provider can change the front part (prefix) of the address.</li>
+      <li><b>Caller</b> (fastvideo SRT sender, a Send tile): host = the IPv6 address of this PC, <b>without brackets</b>; port and stream ID as with IPv4. The caller needs IPv6 itself; many mobile networks have it, some connections do not.</li>
+    </ol>
+
+    <h3>Example</h3>
+    <dl>
+      <dt>Host</dt><dd><code>2001:db8:85a3::8a2e:370:7334</code> (example address from the documentation range, not reachable: use the address of this PC)</dd>
+      <dt>Port</dt><dd><code class="v6Ports">9001</code></dd>
+      <dt>Stream ID</dt><dd>as the tile, for example <code>recv1</code></dd>
+      <dt>As a link</dt><dd><code id="v6DlgUrl">srt://[2001:db8:85a3::8a2e:370:7334]:9001?streamid=recv1</code> &ndash; only in links (ffmpeg, OBS, vMix) the address stands in square brackets, because of the colons.</dd>
+    </dl>
+
+    <h3>Which addresses are which</h3>
+    <dl>
+      <dt><code>2&hellip;</code>, <code>3&hellip;</code></dt><dd>public, reachable from the internet (when the router lets it in). Only these are shown above.</dd>
+      <dt><code>fe80::&hellip;</code></dt><dd>link-local, only on the same cable or Wi-Fi; never usable from outside.</dd>
+      <dt><code>fd&hellip;</code>, <code>fc&hellip;</code></dt><dd>local network only (like 192.168.x.x).</dd>
+      <dt><code>::1</code></dt><dd>this PC itself (like 127.0.0.1). "localhost" often means ::1 on Windows.</dd>
+    </dl>
+
+    <h3>Addresses that change</h3>
+    <p>Windows has a <b>stable</b> address and <b>temporary</b> ones (privacy addresses) that change about daily: give callers only the stable one. Many providers also change the prefix now and then (after a router restart, or nightly); then the whole address is new. For lasting use a name with dynamic DNS that updates its IPv6 entry (AAAA record).</p>
+
+    <h3>When IPv6 helps</h3>
+    <p>Mainly on connections without a public IPv4 address of their own (CGNAT, many mobile and some fibre lines): there port forwarding is impossible and IPv6 is often the only direct way. Otherwise IPv4 with port forwarding is usually simpler. Without IPv6 on both sides: SRT Bridge on a reachable server, with this receiver as caller.</p>
+  </div>
+</dialog>
+<dialog id="newDlg" class="float">
+  <form id="newForm" autocomplete="off">
+    <div class="floatHead"><h2>New production</h2><span class="gNote" id="newNote"></span><button type="button" class="icon floatClose" title="Close">✕</button></div>
+    <label>Name<input id="newName" maxlength="60" autocomplete="off"></label>
+    <p class="hint">It starts with the current setup and is in the list at once. Running streams go on.</p>
+    <div class="tyButtons"><button type="submit" class="primary">Create</button></div>
+  </form>
+</dialog>
+<dialog id="encDlg" class="float">
+  <div class="floatHead"><h2>Encoder check</h2><span class="gNote"></span><button type="button" class="icon floatClose" title="Close">✕</button></div>
+  <p class="hint">Done at every program start with a 1280×720p50 test picture, one encoder at a time and without scaling. One picture may take 20 ms.</p>
+  <table class="probe-table" id="probeTable"></table>
+</dialog>
+<dialog id="talkDlg"><section class="card" id="talkCard" data-role="control"></section></dialog>
+<dialog id="dcDlg" class="float">
+  <form id="dcForm" autocomplete="off">
+    <div class="floatHead"><h2>Data channel</h2><span class="gNote" id="dcNote"></span><button type="button" class="icon floatClose" title="Close">✕</button></div>
+    <div class="tyLine" id="dcState"><i></i><span>–</span></div>
+    <label>Link from SRT Bridge (Setup, Data channel)<input id="dcLink" type="password" autocomplete="off"></label>
+    <p class="hint">The same link as in FastVideo Sender, General setup, Data channel. It holds the access key, so it is never shown again. Tally, Camera control and Talkback use it, each with a connection of its own. When all three are off, nothing is connected.</p>
+    <dl class="dcFacts"><dt>SRT Bridge</dt><dd id="dcBridge"></dd><dt>Tally</dt><dd id="dcTally"></dd><dt>Talkback</dt><dd id="dcTalk"></dd><dt>Cameras</dt><dd id="dcCam"></dd></dl>
+    <div class="tyButtons"><button type="submit" class="primary">Save</button><button type="button" class="ghost last" id="dcRemove">Remove</button></div>
+  </form>
+</dialog>
+<dialog id="ddDlg" class="float">
+  <div class="floatHead"><h2>Data channel: live data</h2><span class="gNote"></span><button type="button" class="icon floatClose" title="Close">✕</button></div>
+  <table class="ddTable"><thead><tr><th>What</th><th>State</th><th>per s</th><th>kbit/s</th><th>Total</th><th>Last</th></tr></thead><tbody id="ddRows"></tbody></table>
+  <p class="ddLine" id="ddTally"></p><p class="ddLine" id="ddTalk"></p><p class="ddLine" id="ddCam"></p>
+  <h3>Messages, the newest first</h3>
+  <div class="ddLog" id="ddLog"></div>
+</dialog>
+<dialog id="tyDlg" class="float">
+  <div class="floatHead"><h2>Tally</h2><span class="gNote" id="tyNote"></span><button type="button" class="ghost" data-control-help="hc-tally">Help</button><button type="button" class="icon floatClose" title="Close, the tally goes on">✕</button></div>
+  <div class="tyLine" id="tyState"><i></i><span>–</span></div>
+  <section class="crCams" id="crCams" aria-live="off"></section>
+  <h3>Mixer: where the red light comes from</h3>
+  <form id="tyForm" class="gFields tyMixer" autocomplete="off">
+    <label>Mixer
+      <select id="crSource">
+        <option value="none">none</option>
+        <option value="vmix">vMix (TCP)</option>
+        <option value="atem">Blackmagic ATEM</option>
+        <option value="tsl">TSL UMD 5.0 (UDP)</option>
+        <option value="http">HTTP commands (Companion, OBS)</option>
+        <option value="inputs">Digital inputs (ETH box on USB)</option>
+      </select>
+    </label>
+    <label data-source="vmix">Address of the vMix PC<input id="crVmix" class="wAddr" spellcheck="false" placeholder="127.0.0.1"></label>
+    <label data-source="atem">Address of the ATEM<input id="crAtem" class="wAddr" spellcheck="false" placeholder="192.168.1.240"></label>
+    <label data-source="tsl">UDP port on this PC<input id="crTslPort" class="wIP" type="number" min="1" max="65535"></label>
+    <label data-source="tsl">Display number of input 1<input id="crTslFirst" class="wIP" type="number" min="0" max="65000"></label>
+    <label data-source="inputs">Camera is on when the contact is<select id="crActive"><option value="low">closed (HIGH to LOW)</option><option value="high">open (LOW to HIGH)</option></select></label>
+    <button type="submit" class="primary">Save</button>
+    <div class="tyLine" id="crSourceLamp"><i></i><span>–</span></div>
+  </form>
+  <h3>Tally matrix: row = camera, column = input of the mixer</h3>
+  <div class="crScroll"><table id="crMatrix"></table></div>
+  <p class="hint" id="crMatrixHelp"></p>
+  <h3>ETH boxes and phones: over the tally server</h3>
+  <div class="tyLine" id="tsState"><i></i><span>–</span></div>
+  <div class="tsCols">
+    <section class="tsCard">
+      <h4>ETH boxes</h4>
+      <form id="tsAdd" autocomplete="off">
+        <input id="tsCode" class="tsCode" maxlength="16" spellcheck="false" autocapitalize="characters" placeholder="Code: XXXX-XXXX-XXXX" aria-label="Code of the ETH box">
+        <input id="tsName" maxlength="30" placeholder="Name, for example Studio 1" aria-label="Name of the ETH box">
+        <button type="submit" class="primary">Add</button>
+      </form>
+      <div class="tsBoxes" id="tsBoxes"></div>
+      <div class="tsFoot"><span class="hint">Set up the box and its displays by USB with FastVideo Tally, then close it there. The code is shown there too.</span><button type="button" id="tsTake" title="Adds the ETH boxes of FastVideo Tally on this computer and takes over its number for phones">Take over from FastVideo Tally</button></div>
+    </section>
+    <section class="tsCard tsPhone">
+      <h4>Tally on a phone</h4>
+      <div class="tsQR"><img id="tsQR" alt="QR code of the page for phones" width="150" height="150"><div>
+        <p>Scan the code and choose the camera, 1 to 4.</p>
+        <p><b id="tsNumber" title="The number of this control room"></b></p>
+        <p class="dim small" id="tsAddress"></p>
+        <p class="tyLine" id="tsViewers"><i></i><span>–</span></p>
+        <button type="button" class="ghost" id="tsNew" title="Whoever has the old number or QR code sees no tally any more">New number</button>
+      </div></div>
+    </section>
+  </div>
+</dialog>
+<dialog id="camDlg" class="float">
+  <form id="camForm" autocomplete="off">
+    <div class="floatHead"><h2>Camera control (PTZ)</h2><span class="gNote" id="camNote"></span><button type="button" class="ghost" data-control-help="hc-cam">Help</button><button type="button" class="icon floatClose" title="Close, the camera control goes on">✕</button></div>
+    <div class="tyLine" id="camState"><i></i><span>–</span></div>
+    <label class="camWho">Who controls the cameras?<select id="camAdapter"></select></label>
+    <table id="camTable"><thead><tr><th></th><th>Address here</th><th>State</th><th>In the studio</th><th>Last command</th><th>Last answer</th><th></th></tr></thead><tbody id="camRows"></tbody></table>
+    <p class="hint">Enter the address in vMix or in the desk: VISCA over IP, UDP, port 52381. An empty line: camera not used.</p>
+    <div class="tyButtons"><button type="submit" class="primary" id="camSave">Save</button><button type="button" class="ghost last" id="camRemove">Remove all</button></div>
+  </form>
+</dialog>
+<dialog id="rcDlg" class="float">
+  <form id="rcForm" autocomplete="off">
+    <div class="floatHead"><h2>Remote control</h2><span class="gNote" id="rcNote"></span><button type="button" class="ghost" data-control-help="hc-port">Help</button><button type="button" class="icon floatClose" title="Close">✕</button></div>
+    <div class="tyLine" id="rcState"><i></i><span>–</span></div>
+    <div class="gFields rcFields">
+      <label>TCP port on this PC (standard 8894)<input id="crHttpPort" type="number" min="1" max="65535" required></label>
+      <label>Password (empty = talkback only from this PC)<input id="crHttpKey" maxlength="100" spellcheck="false" autocomplete="off"></label>
+    </div>
+    <p class="hint">For Stream Deck, Companion and others: talkback, and the tally when its mixer is «HTTP commands». Switched off, the port is closed. The commands are under Help.</p>
+    <div class="tyButtons"><button type="submit" class="primary">Save</button></div>
+  </form>
+</dialog>
+<dialog id="helpDlg">
+  <div class="helpHead"><h2>Help <span class="dim small">fastvideo SRT receiver</span></h2><button type="button" class="ghost" id="helpClose">Close</button></div>
+  <div class="helpBody" id="helpBody">Loading…</div>
+</dialog>
+<dialog id="controlHelpDlg">
+  <div class="helpHead"><h2>Help <span class="dim small">tally, talkback, camera control, remote control</span><span id="controlHelpNote" class="titleNote"></span></h2><button type="button" class="ghost" id="controlHelpClose">Close</button></div>
+  <div class="helpBody" id="controlHelpBody">Loading…</div>
+</dialog>
+<script src="app.js"></script>
+<script src="update.js"></script>
+<script src="control.js"></script>
+<script src="talk.js"></script>
+<script src="cameras.js"></script>
+</body>
+</html>

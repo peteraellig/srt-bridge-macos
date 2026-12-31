@@ -1,0 +1,10 @@
+/bin/
+/dist/
+/installer/payload/
+/tools/apitest/*.syso
+/third_party/opus-macos/
+
+.DS_Store
+*.log
+/third_party/ffmpeg-macos/
+/third_party/srt-macos/

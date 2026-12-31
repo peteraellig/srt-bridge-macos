@@ -1,0 +1,9 @@
+/bin/
+/dist/
+/installer/payload/
+/third_party/ffmpeg-macos/
+/third_party/srt-macos/
+/third_party/opus-macos/
+
+.DS_Store
+*.log
